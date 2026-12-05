@@ -3,7 +3,7 @@
 pkgname=antigravity
 pkgver=2.38.0
 pkgrel=1
-_build=6251994718011392
+_build=4725664708952064
 pkgdesc='Google Antigravity 2.0 multi-agent orchestration platform'
 arch=('x86_64')
 url='https://antigravity.google/'
