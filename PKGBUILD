@@ -51,7 +51,7 @@ package() {
     cp -a Antigravity-*/ "${pkgdir}/opt/Antigravity"
 
     install -d "${pkgdir}/usr/bin"
-    ln -s /opt/Antigravity/antigravity "${pkgdir}/usr/bin/${pkgname}"
+    ln -s /opt/Antigravity/antigravity-app "${pkgdir}/usr/bin/${pkgname}"
 
     install -d "${pkgdir}/usr/share/licenses/${pkgname}"
     ln -s /opt/Antigravity/LICENSE.electron.txt -t "${pkgdir}/usr/share/licenses/${pkgname}" 2>/dev/null || true

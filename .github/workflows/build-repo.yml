@@ -44,10 +44,15 @@ jobs:
             echo "needs_build=true" >> $GITHUB_OUTPUT
             echo "pkgver=$PKGVER" >> $GITHUB_OUTPUT
             echo "build=$BUILD" >> $GITHUB_OUTPUT
-            
-            sed -i "s/^pkgver=.*/pkgver=$PKGVER/" PKGBUILD
-            sed -i "s/^_build=.*/_build=$BUILD/" PKGBUILD
-            sed -i "s/^pkgrel=.*/pkgrel=1/" PKGBUILD
+
+            if [ "$PKGVER" != "$CURRENT_VER" ] || [ "$BUILD" != "$CURRENT_BUILD" ]; then
+              sed -i "s/^pkgver=.*/pkgver=$PKGVER/" PKGBUILD
+              sed -i "s/^_build=.*/_build=$BUILD/" PKGBUILD
+              sed -i "s/^pkgrel=.*/pkgrel=1/" PKGBUILD
+            else
+              CURRENT_PKGREL=$(grep '^pkgrel=' PKGBUILD | cut -d'=' -f2)
+              sed -i "s/^pkgrel=.*/pkgrel=$((CURRENT_PKGREL + 1))/" PKGBUILD
+            fi
           else
             echo "needs_build=false" >> $GITHUB_OUTPUT
             echo "Package is already up to date."
