@@ -1,3 +1,9 @@
+> [!WARNING]
+> 
+> ℹ️ This repo was archived because I don't have usage of it anymore.
+>
+> This is being kept for archival purposes.
+
 # Custom Arch Linux Repository (`custom-arch-repo`)
 
 Automated personal Pacman repository for **Google Antigravity**, built automatically with GitHub Actions.
